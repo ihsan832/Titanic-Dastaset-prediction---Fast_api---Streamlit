@@ -89,22 +89,3 @@ streamlit run Coding/streamlit.py
 ```
 
 The Streamlit app will call the FastAPI backend at `http://127.0.0.1:8000/predict` by default — ensure the API is running first.
-
-Troubleshooting
-
-- Key/Field errors: The frontend expects either `survival_probability` or `probability` in the API response. If you get a `KeyError`, ensure the backend returns one of these keys.
-- Model file missing: `fast_api.py` looks for `titanic_model.pkl` in a few common locations. If the model is not found, run the training script to create it.
-- Port conflicts: change the `--port` value passed to `uvicorn` or update the URL in `streamlit.py` accordingly.
-
-Next steps / Improvements
-
-- Add unit tests for the API and frontend parsing.
-- Add Dockerfile + docker-compose for one-command local setup.
-- Harden input validation and add OpenAPI examples.
-
-Files changed
-- Created: [README.md](README.md)
-
-If you want, I can also:
-- Add a `requirements.txt` or `environment.yml` with exact versions.
-- Create a Dockerfile and a `docker-compose.yml` for local deployment.
